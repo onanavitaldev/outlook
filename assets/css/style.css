@@ -1,0 +1,199 @@
+*, *::before, *::after {
+    box-shadow: none !important;
+}
+
+:root {
+    --bg: #FFFFFF;
+    --surface: #F3F6FA;
+    --ink: #01050f;
+    --muted: #5B6678;
+    --border: #E2E8F0;
+    --outlook-blue: #0F6CBD;
+    --outlook-cyan: #28A8EA;
+    --outlook-deep: #0B4A83;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    scrollbar-width: thin;
+    scrollbar-color: #0F6CBD #F3F6FA;
+}
+
+/* Custom scrollbar (WebKit) */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #F3F6FA;
+    border-left: 1px solid #E2E8F0;
+}
+::-webkit-scrollbar-thumb {
+    background: #0F6CBD;
+    border: 2px solid #F3F6FA;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #28A8EA;
+}
+
+.hero-light-gradient {
+    background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FD 48%, #F3F6FA 100%);
+}
+
+/* Button hover loading-bar effect */
+.btn-load {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, color 0.25s ease;
+}
+.btn-load::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-load-primary {
+    background-color: var(--outlook-blue);
+    color: #FFFFFF;
+}
+.btn-load-primary::before {
+    background: linear-gradient(90deg, #28A8EA 0%, #0B4A83 100%);
+}
+.btn-load-secondary {
+    background-color: #FFFFFF;
+    color: var(--ink);
+    border: 1px solid #CBD5E1;
+}
+.btn-load-secondary::before {
+    background-color: #E6F1FB;
+}
+.btn-load:hover {
+    transform: translateY(-2px);
+}
+.btn-load:hover::before {
+    transform: scaleX(1);
+}
+.btn-load-secondary:hover {
+    border-color: var(--outlook-blue);
+    color: var(--outlook-blue);
+}
+
+.hover-lift {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+.hover-lift:hover {
+    transform: translateY(-2px);
+}
+
+.bento-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+.bento-card:hover {
+    transform: translateY(-4px);
+    border-color: #B6D4F0;
+}
+
+/* Pinned panels with overscroll */
+.pinned-panel {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    background-color: #FFFFFF;
+}
+.pinned-panel-alt {
+    background-color: #F3F6FA;
+}
+
+/* Crisp minimalist envelope */
+.env-stage {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-top: 24px;
+    perspective: 1400px;
+}
+
+.env-back-box {
+    position: relative;
+    margin: 0 24px;
+    background: #DCE7F3;
+    border: 1px solid #CBD5E1;
+    border-bottom: none;
+    padding-top: 20px;
+}
+
+/* Animated top flap */
+.env-top-flap {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    right: 24px;
+    height: 170px;
+    z-index: 25;
+    background: linear-gradient(180deg, #CFE0F2 0%, #E3ECF6 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    backface-visibility: hidden;
+    pointer-events: none;
+}
+
+/* Card inside envelope */
+.env-card-inner {
+    position: relative;
+    z-index: 10;
+    margin: 0 22px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-bottom: none;
+    overflow: hidden;
+}
+
+/* Crisp front pocket SVG */
+.env-front-pocket {
+    position: relative;
+    z-index: 20;
+    margin-top: -145px;
+    width: 100%;
+    display: block;
+    pointer-events: none;
+}
+
+/* Floating dock at bottom on scroll */
+.floating-dock {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(130%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 60;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+.floating-dock.is-visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+.dock-surface {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(15, 108, 189, 0.16);
+}
+.dock-link.is-active {
+    background: var(--outlook-blue);
+    color: #FFFFFF;
+}
+
+[v-cloak] { display: none; }
